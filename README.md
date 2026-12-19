@@ -1,14 +1,14 @@
 <div align="center">
   <img src="docs/assets/overview.svg" alt="AI Usage: your AI control room, with capacity cards and a shared agent library" width="100%" />
   <br /><br />
-  <a href="https://github.com/Clascheurduturfu/ai-usage/releases"><img alt="Version 1.0.0-rc.23" src="https://img.shields.io/badge/version-1.0.0--rc.23-83dfb0?style=flat-square" /></a>
+  <a href="https://github.com/barnabe-jouanard/ai-usage/releases"><img alt="Version 1.0.0-rc.23" src="https://img.shields.io/badge/version-1.0.0--rc.23-83dfb0?style=flat-square" /></a>
   <img alt="Windows, macOS and Linux" src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-7ca7ff?style=flat-square" />
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-c7bbff?style=flat-square" /></a>
   <img alt="Local usage data, optional encrypted sharing" src="https://img.shields.io/badge/data-local%20%C2%B7%20optional%20sharing-e4c990?style=flat-square" />
   <br /><br />
   <strong>Know what you can use. Keep your tools working together.</strong>
   <p>Quotas, usage, endpoints, MCP servers, skills and instructions in one desktop control room.</p>
-  <a href="https://github.com/Clascheurduturfu/ai-usage/releases">Releases</a> ·
+  <a href="https://github.com/barnabe-jouanard/ai-usage/releases">Releases</a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="SECURITY.md">Security</a>
@@ -47,7 +47,7 @@ The app's MCP preparation catalog recognizes Blender Lab, Playwright, Computer U
 
 ## Getting started
 
-1. Install the appropriate package from [Releases](https://github.com/Clascheurduturfu/ai-usage/releases): **Windows x64**, **macOS Apple Silicon** or **Linux x64** (`.deb` or `.AppImage`).
+1. Install the appropriate package from [Releases](https://github.com/barnabe-jouanard/ai-usage/releases): **Windows x64**, **macOS Apple Silicon** or **Linux x64** (`.deb` or `.AppImage`).
 2. Open AI Usage and review **Connected tools**. Run a coding tool once if it has no local history yet, or select a custom data folder in Settings.
 3. Add your MCP definitions and skills in **Shared library**, prepare local servers, review Sync and restart the coding clients after their configuration changes. Automatic sync is initially off; enable it when you are ready.
 4. Add endpoints or profiles only when you need them. A fresh installation has 20 generic provider and local-server definitions and no saved profiles, accounts, MCP registrations, keys or ntfy channel.
@@ -85,7 +85,7 @@ The optional [Android companion source](android/) provides snapshot views and ho
 Use **Node.js 24.14 or later**, **Rust stable**, and the [Tauri native prerequisites](https://v2.tauri.app/start/prerequisites/). Windows builds need MSVC build tools; macOS builds need Xcode command-line tools; Debian/Ubuntu Linux builds need `libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `patchelf`, `pkg-config`, `libssl-dev` and `libfuse2` (`libfuse2t64` on Ubuntu 24.04+ for AppImage bundling).
 
 ```sh
-git clone https://github.com/Clascheurduturfu/ai-usage.git
+git clone https://github.com/barnabe-jouanard/ai-usage.git
 cd ai-usage
 npm ci
 npm run dev

@@ -1,6 +1,6 @@
 # Security
 
-Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/Clascheurduturfu/ai-usage/security/advisories/new). Do not include live tokens, API keys or private account data in a public issue.
+Report vulnerabilities through [GitHub private vulnerability reporting](https://github.com/barnabe-jouanard/ai-usage/security/advisories/new). Do not include live tokens, API keys or private account data in a public issue.
 
 ## Data and credentials
 

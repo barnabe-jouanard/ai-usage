@@ -3,7 +3,7 @@
   "productName": "AI Usage",
   "version": "1.0.0-rc.23",
   "description": "Your AI control room for quotas, usage, endpoints and shared agent libraries.",
-  "author": "Clascheurduturfu",
+  "author": "barnabe-jouanard",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -52,10 +52,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Clascheurduturfu/ai-usage.git"
+    "url": "https://github.com/barnabe-jouanard/ai-usage.git"
   },
-  "homepage": "https://github.com/Clascheurduturfu/ai-usage#readme",
+  "homepage": "https://github.com/barnabe-jouanard/ai-usage#readme",
   "bugs": {
-    "url": "https://github.com/Clascheurduturfu/ai-usage/issues"
+    "url": "https://github.com/barnabe-jouanard/ai-usage/issues"
   }
 }

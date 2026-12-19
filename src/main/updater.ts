@@ -18,7 +18,7 @@ import type { UpdateChannel, UpdatePrefs, UpdateStatus } from '../shared/update'
  *   installed in the app; the Releases page stays available for a manual install.
  */
 
-export const REPOSITORY = 'Clascheurduturfu/ai-usage'
+export const REPOSITORY = 'barnabe-jouanard/ai-usage'
 const API = 'https://api.github.com'
 const MAX_PACKAGE = 1024 * 1024 * 1024
 const DAY = 86_400_000
