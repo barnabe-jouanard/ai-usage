@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/assets/overview.svg" alt="AI Usage: your AI control room, with capacity cards and a shared agent library" width="100%" />
   <br /><br />
-  <a href="https://github.com/barnabe-jouanard/ai-usage/releases"><img alt="Version 1.0.0-rc.23" src="https://img.shields.io/badge/version-1.0.0--rc.23-83dfb0?style=flat-square" /></a>
+  <a href="https://github.com/barnabe-jouanard/ai-usage/releases"><img alt="Version 1.0.0-rc.24" src="https://img.shields.io/badge/version-1.0.0--rc.24-83dfb0?style=flat-square" /></a>
   <img alt="Windows, macOS and Linux" src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-7ca7ff?style=flat-square" />
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-c7bbff?style=flat-square" /></a>
   <img alt="Local usage data, optional encrypted sharing" src="https://img.shields.io/badge/data-local%20%C2%B7%20optional%20sharing-e4c990?style=flat-square" />
@@ -10,6 +10,7 @@
   <p>Quotas, usage, endpoints, MCP servers, skills and instructions in one desktop control room.</p>
   <a href="https://github.com/barnabe-jouanard/ai-usage/releases">Releases</a> ·
   <a href="#getting-started">Getting started</a> ·
+  <a href="#how-it-works">How it works</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="SECURITY.md">Security</a>
 </div>
@@ -52,7 +53,7 @@ The app's MCP preparation catalog recognizes Blender Lab, Playwright, Computer U
 3. Add your MCP definitions and skills in **Shared library**, prepare local servers, review Sync and restart the coding clients after their configuration changes. Automatic sync is initially off; enable it when you are ready.
 4. Add endpoints or profiles only when you need them. A fresh installation has 20 generic provider and local-server definitions and no saved profiles, accounts, MCP registrations, keys or ntfy channel.
 
-Packages bundle Node and SQLite; end users do not need to install Node just to run AI Usage. Windows uses WebView2; Linux uses WebKitGTK 4.1 (`libwebkit2gtk-4.1-0`), GTK 3, AppIndicator (`libayatana-appindicator3-1`) for the system tray and Secret Service (GNOME Keyring or KWallet) for the device vault. Source-built macOS packages target macOS 12 or later. Version 1.0-beta-2 packages are unsigned on Windows and ad-hoc signed on macOS, without notarization. Settings → Updates checks GitHub Releases on a Stable or Preview channel, verifies the download's SHA-256 digest and installs only when you choose to (AppImage installs can update and restart in place; `.deb` builds link to Releases).
+Packages bundle Node and SQLite; end users do not need to install Node just to run AI Usage. Windows uses WebView2; Linux uses WebKitGTK 4.1 (`libwebkit2gtk-4.1-0`), GTK 3, AppIndicator (`libayatana-appindicator3-1`) for the system tray and Secret Service (GNOME Keyring or KWallet) for the device vault. Source-built macOS packages target macOS 12 or later. Current release packages are unsigned on Windows and ad-hoc signed on macOS, without notarization. Settings → Updates checks GitHub Releases on a Stable or Preview channel, verifies the download's SHA-256 digest and installs only when you choose to (AppImage installs can update and restart in place; `.deb` builds link to Releases).
 
 **Moving from a private beta on macOS?** Publish a fresh encrypted library before replacing that installation. The public app uses a new app/Keychain identity, so its vault cannot directly unlock beta credentials. Enter your Sharing passphrase and Import to protect those credentials under the public identity. Keep the beta and its data until the import succeeds; provider sign-ins absent from the bundle need reconnecting. The public version series starts at 1.0.0-beta.3 independently of private beta numbering.
 
@@ -118,6 +119,17 @@ npm run preview:ui
 ```
 
 Generated installers live under `src-tauri/target/release/bundle/` and are ignored by Git. The build workflow packages Windows, Apple Silicon macOS and x64 Linux artifacts; it does not automatically publish releases. See [Contributing](CONTRIBUTING.md) for available validation commands.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["Coding Tools (Logs & Quotas)"] --> B["Local SQLite + Vault"]
+  C["Shared Library (MCP & Skills)"] --> D["AI Usage Broker (Node)"]
+  B --> D
+  D --> E["Tauri 2 UI & Tray"]
+  D --> F["Local Routes & Encrypted Sync"]
+```
 
 ## Project layout
 
